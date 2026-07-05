@@ -27,13 +27,13 @@ layout: layouts/base.njk
 	{% endif %}
 </div>
 
-{% if iframe or image or code %}
-<div class="winbox-placeholder w-full h-100" data-title="{{ title }}">
+{% if iframe or imageUrl or code %}
+<div class="winbox-placeholder w-full {% if not iframe and imageUrl %}h-100{% else %}h-200{% endif %}" data-title="{{ title }}" data-type="{% if iframe %}iframe{% elif imageUrl %}image{% elif code %}code{% endif %}">
 	<div class="winbox-content" hidden>
 		{% if iframe %}
 		<iframe src="{{ iframe }}" class="w-full h-full" title="{{ title }}" loading="lazy"></iframe>
-		{% elif image %}
-		<img src="{{ page.url }}{{ image }}" class="w-full h-full object-cover" alt="Picture of project" />
+		{% elif imageUrl %}
+		<img src="{{ imageUrl }}" class="w-full h-full object-cover" alt="Picture of project" />
 		{% elif code %}
 {% highlight "python" %}{{ codeContent | safe }}{% endhighlight %}
 		{% endif %}
@@ -45,6 +45,18 @@ layout: layouts/base.njk
 	{{ content | safe }}
 </div>
 
+{% if agentsUrl %}
+<p class="text-sm opacity-70 mt-8">
+	Disclaimer: All of this text was written by me, an actual human. If you don't like my writing here is the <a href="{{ agentsUrl }}" class="link link-info">AI slop version</a>.
+</p>
+{% endif %}
+
+{% if realUrl %}
+<p class="text-sm opacity-70 mt-8">
+	This is an AI generated parody page, for the real project page <a href="{{ realUrl }}" class="link link-info">click here</a>.
+</p>
+{% endif %}
+
 <script>
 	{% include "node_modules/winbox/dist/winbox.bundle.min.js" %}
 </script>
@@ -52,16 +64,38 @@ layout: layouts/base.njk
 	const placeholders = document.querySelectorAll(".winbox-placeholder");
 	const winboxes = new Map();
 
+	function computeGeometry(placeholder) {
+		const rect = placeholder.getBoundingClientRect();
+		if (placeholder.dataset.type === "image") {
+			return {
+				x: rect.left + window.scrollX,
+				y: rect.top + window.scrollY,
+				width: rect.width,
+				height: rect.height,
+			};
+		}
+		const viewportWidth = document.documentElement.clientWidth;
+		const width = Math.min(rect.width * 2, viewportWidth);
+		const height = width * 9 / 16;
+		return {
+			x: (viewportWidth - width) / 2 + window.scrollX,
+			y: rect.top + window.scrollY,
+			width: width,
+			height: height,
+		};
+	}
+
 	function openWinbox(placeholder) {
 		const content = placeholder.querySelector(".winbox-content");
-		const rect = placeholder.getBoundingClientRect();
 		const mount = content.cloneNode(true);
 		mount.removeAttribute("hidden");
+		const geometry = computeGeometry(placeholder);
+		placeholder.style.height = geometry.height + "px";
 		const wb = new WinBox(placeholder.dataset.title, {
-			x: rect.left + window.scrollX,
-			y: rect.top + window.scrollY,
-			width: rect.width,
-			height: rect.height,
+			x: geometry.x,
+			y: geometry.y,
+			width: geometry.width,
+			height: geometry.height,
 			mount: mount,
 			onclose: () => {
 				winboxes.delete(placeholder);
@@ -71,6 +105,22 @@ layout: layouts/base.njk
 	}
 
 	placeholders.forEach(openWinbox);
+
+	let resizeFrame = null;
+	window.addEventListener("resize", () => {
+		if (resizeFrame) return;
+		resizeFrame = requestAnimationFrame(() => {
+			resizeFrame = null;
+			winboxes.forEach((wb, placeholder) => {
+				if (placeholder.dataset.type === "image") return;
+				const rect = placeholder.getBoundingClientRect();
+				const viewportWidth = document.documentElement.clientWidth;
+				const width = Math.min(rect.width * 2, viewportWidth);
+				const x = (viewportWidth - width) / 2 + window.scrollX;
+				wb.resize(width, wb.height).move(x, wb.y);
+			});
+		});
+	});
 
 	const title = document.querySelector("h1");
 	if (title && placeholders.length) {
