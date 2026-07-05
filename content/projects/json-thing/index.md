@@ -43,3 +43,10 @@ Existing tools lacked the ability to easily navigate large nested JSON structure
 Thing's usage of linked tables makes it feel like you are using a custom made admin
 interface instead of a single table/list/graph that quickly becomes complex and
 impossible to navigate.
+
+# Technology
+
+- **[DataTables](https://datatables.net)**
+- **[Bulma](https://bulma.io)**
+- **[GitHub Pages](https://pages.github.com)**
+
