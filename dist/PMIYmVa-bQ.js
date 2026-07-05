@@ -266,16 +266,38 @@ e.removeClass=function(a){this.g.classList.remove(a);return this};e.toggleClass=
 const placeholders = document.querySelectorAll(".winbox-placeholder");
 	const winboxes = new Map();
 
+	function computeGeometry(placeholder) {
+		const rect = placeholder.getBoundingClientRect();
+		if (placeholder.dataset.type === "image") {
+			return {
+				x: rect.left + window.scrollX,
+				y: rect.top + window.scrollY,
+				width: rect.width,
+				height: rect.height,
+			};
+		}
+		const viewportWidth = document.documentElement.clientWidth;
+		const width = Math.min(rect.width * 2, viewportWidth);
+		const height = width * 9 / 16;
+		return {
+			x: (viewportWidth - width) / 2 + window.scrollX,
+			y: rect.top + window.scrollY,
+			width: width,
+			height: height,
+		};
+	}
+
 	function openWinbox(placeholder) {
 		const content = placeholder.querySelector(".winbox-content");
-		const rect = placeholder.getBoundingClientRect();
 		const mount = content.cloneNode(true);
 		mount.removeAttribute("hidden");
+		const geometry = computeGeometry(placeholder);
+		placeholder.style.height = geometry.height + "px";
 		const wb = new WinBox(placeholder.dataset.title, {
-			x: rect.left + window.scrollX,
-			y: rect.top + window.scrollY,
-			width: rect.width,
-			height: rect.height,
+			x: geometry.x,
+			y: geometry.y,
+			width: geometry.width,
+			height: geometry.height,
 			mount: mount,
 			onclose: () => {
 				winboxes.delete(placeholder);
@@ -285,6 +307,22 @@ const placeholders = document.querySelectorAll(".winbox-placeholder");
 	}
 
 	placeholders.forEach(openWinbox);
+
+	let resizeFrame = null;
+	window.addEventListener("resize", () => {
+		if (resizeFrame) return;
+		resizeFrame = requestAnimationFrame(() => {
+			resizeFrame = null;
+			winboxes.forEach((wb, placeholder) => {
+				if (placeholder.dataset.type === "image") return;
+				const rect = placeholder.getBoundingClientRect();
+				const viewportWidth = document.documentElement.clientWidth;
+				const width = Math.min(rect.width * 2, viewportWidth);
+				const x = (viewportWidth - width) / 2 + window.scrollX;
+				wb.resize(width, wb.height).move(x, wb.y);
+			});
+		});
+	});
 
 	const title = document.querySelector("h1");
 	if (title && placeholders.length) {
