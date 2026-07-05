@@ -44,7 +44,7 @@ Thing's usage of linked tables makes it feel like you are using a custom made ad
 interface instead of a single table/list/graph that quickly becomes complex and
 impossible to navigate.
 
-# Technology
+# Technology Used
 
 - **[DataTables](https://datatables.net)**
 - **[Bulma](https://bulma.io)**
