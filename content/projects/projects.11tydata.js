@@ -29,7 +29,7 @@ export default {
 		eleventyExcludeFromCollections: (data) =>
 			path.basename(data.page.inputPath) !== "index.md",
 		// If an agents.md sits alongside this project's index.md, expose its URL so the
-		// project page can link to the "AI slop" version at the bottom.
+		// project page can link to the AI version at the bottom.
 		agentsUrl: (data) => {
 			if (data.page.fileSlug === "agents") return null;
 			const dir = path.dirname(data.page.inputPath);
@@ -51,6 +51,7 @@ export default {
 		github_url: (data) => data.github_url || siblingIndexData(data).github_url,
 		project_url: (data) => data.project_url || siblingIndexData(data).project_url,
 		image: (data) => data.image || siblingIndexData(data).image,
+		iframe: (data) => data.iframe || siblingIndexData(data).iframe,
 		// Resolve the header image to a URL. An agents.md shares its directory with the
 		// sibling index.md, so its image lives one level up from the /agents/ URL; strip
 		// the trailing "agents/" so the image resolves to the real project page's asset.
