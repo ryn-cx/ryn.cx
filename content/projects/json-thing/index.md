@@ -34,8 +34,6 @@ tables with advanced filtering and sorting options.
    - Configurable automatic column faceting.
 - **Fully client side**: Your data is secure. The only network requests made are the
   ones required to load the initial webpage.
-- **Customizable color scheme**: Light and dark mode with the option to choose an accent
-  color.
 - **Details view**: Easily see all of the information for a row in a list so you don't
   have to constantly be scrolling to read everything.
 
