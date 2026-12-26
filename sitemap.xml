@@ -38,13 +38,6 @@
 	
 		
 		<url>
-			<loc>https://ryn.cx/projects/just-scrape/</loc>
-			<lastmod>2025-08-28</lastmod>
-		</url>
-	
-	
-		
-		<url>
 			<loc>https://ryn.cx/projects/degenson/</loc>
 			<lastmod>2025-09-22</lastmod>
 		</url>
@@ -52,21 +45,7 @@
 	
 		
 		<url>
-			<loc>https://ryn.cx/projects/stream-channeler-tuner/</loc>
-			<lastmod>2025-09-22</lastmod>
-		</url>
-	
-	
-		
-		<url>
 			<loc>https://ryn.cx/projects/stream-channeler/</loc>
-			<lastmod>2025-09-22</lastmod>
-		</url>
-	
-	
-		
-		<url>
-			<loc>https://ryn.cx/projects/yt-dlapi/</loc>
 			<lastmod>2025-09-22</lastmod>
 		</url>
 	
@@ -96,27 +75,6 @@
 		<url>
 			<loc>https://ryn.cx/blog/hello-reader/</loc>
 			<lastmod>2025-10-06</lastmod>
-		</url>
-	
-	
-		
-		<url>
-			<loc>https://ryn.cx/projects/diving-board/</loc>
-			<lastmod>2026-02-21</lastmod>
-		</url>
-	
-	
-		
-		<url>
-			<loc>https://ryn.cx/projects/not-yt-dlapi/</loc>
-			<lastmod>2026-02-21</lastmod>
-		</url>
-	
-	
-		
-		<url>
-			<loc>https://ryn.cx/projects/chirashi/</loc>
-			<lastmod>2026-02-22</lastmod>
 		</url>
 	
 	
@@ -172,35 +130,35 @@
 		
 		<url>
 			<loc>https://ryn.cx/blog/</loc>
-			<lastmod>2026-07-05</lastmod>
+			<lastmod>2026-12-26</lastmod>
 		</url>
 	
 	
 		
 		<url>
 			<loc>https://ryn.cx/</loc>
-			<lastmod>2026-07-05</lastmod>
+			<lastmod>2026-12-26</lastmod>
 		</url>
 	
 	
 		
 		<url>
 			<loc>https://ryn.cx/projects/</loc>
-			<lastmod>2026-07-05</lastmod>
+			<lastmod>2026-12-26</lastmod>
 		</url>
 	
 	
 		
 		<url>
 			<loc>https://ryn.cx/tags/</loc>
-			<lastmod>2026-07-05</lastmod>
+			<lastmod>2026-12-26</lastmod>
 		</url>
 	
 	
 		
 		<url>
 			<loc>https://ryn.cx/feed/feed.xml</loc>
-			<lastmod>2026-07-05</lastmod>
+			<lastmod>2026-12-26</lastmod>
 		</url>
 	
 </urlset>
