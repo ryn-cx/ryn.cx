@@ -4,7 +4,7 @@ description: Media center software for the streaming era to recreate the feeling
 date: 2025-09-22
 github_url: https://github.com/ryn-cx/stream-channeler
 project_url: https://streamchanneler.com/
-iframe: https://streamchanneler.com/channels/3d174ad5-41ed-4110-8ef1-5e7f1653f9d5?sortBy=%5B%7B%22model%22%3A%22season%22%2C%22field%22%3A%22sequential%22%2C%22direction%22%3A%22ascending%22%2C%22order%22%3A%22sequential%22%7D%2C%7B%22model%22%3A%22episode%22%2C%22field%22%3A%22sequential%22%2C%22direction%22%3A%22ascending%22%2C%22order%22%3A%22sequential%22%7D%2C%7B%22model%22%3A%22episode%22%2C%22field%22%3A%22id%22%2C%22direction%22%3A%22ascending%22%2C%22order%22%3A%22randomize%22%7D%5D
+iframe: https://streamchanneler.com/
 image: stream-channeler.png
 priority: 0
 ---
@@ -24,9 +24,6 @@ another from a mix of different online sources.
 Hundreds of different media sources are supported through the plugin architecture that
 makes it simple and easy for anyone to create plugins to support additional media
 sources.
-
-To get the full TV channel experience, Stream Channeler pairs with
-[Stream Channeler Tuner](/projects/stream-channeler-tuner/).
 
 ## Why
 

@@ -24,9 +24,9 @@ improvements.
 
 ## Projects Using This Template
 
-- [My Waifu Loves Me](/projects/old/my-waifu-loves-me/)
+- [My Waifu Loves Me](/projects/my-waifu-loves-me/)
 - [Getcha Life Right](/projects/getcha-life-right/)
-- [Stream Channeler](/projects/old/stream-channeler/)
+- [Stream Channeler](/projects/stream-channeler/)
 
 ## Backend Changes in this Fork
 

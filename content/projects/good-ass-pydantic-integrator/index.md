@@ -34,13 +34,3 @@ are added by GAPI.
 GAPIClient is a base class that builds Pydantic models from sets of JSON files. It can
 be used to create models for API endpoints that regenerate automatically when the schema
 changes, keeping them in sync without any manual updates.
-
-## Usage
-
-GAPI is the foundation for the following API projects:
-
-- [chirashi](/projects/chirashi/)
-- [diving-board](/projects/diving-board/)
-- [just-scrape](/projects/just-scrape/)
-- [not-ytdlp](/projects/not-ytdlp/)
-- [yt-dlp](/projects/yt-dlp/)
